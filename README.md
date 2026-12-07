@@ -56,10 +56,11 @@ The update capability does not grant first-time secret creation. Vault requires 
 
 I replaced the inherited policy with:
 
+```
 path "secret/data/demo-a" {
   capabilities = ["read"]
 }
-
+```
 The corrected policy is saved in demo-a-reader.hcl.
 
 This grants only read access to the exact KV v2 data path for demo-a. It does not grant access to demo-b, permission to create or update secrets, or ACL administration permissions.
@@ -68,8 +69,9 @@ KV Version 2 Path
 
 The KV CLI uses a simplified path:
 
+```
 vault kv get -mount=secret demo-a
-
+```
 The corresponding KV v2 data path used in ACL policies and API requests is:
 
 secret/data/demo-a
